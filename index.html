@@ -49,8 +49,26 @@ li b,p b{color:var(--ink);font-weight:600}
 /* hafta tipi */
 .chips{display:flex;gap:8px;overflow-x:auto;margin:10px -16px 6px;padding:2px 16px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;background:var(--surf);border:1px solid var(--line);color:var(--ink2);padding:10px 14px;border-radius:999px;font-size:15px}
+.chips button{flex:none;background:var(--surf);border:1px solid var(--line);color:var(--ink2);padding:7px 12px;border-radius:999px;font-size:14px}
 .chips button.on{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+
+/* haftayı yerleştirme */
+.tray{display:flex;flex-wrap:wrap;gap:8px;background:var(--fill);border:1.5px solid transparent;border-radius:14px;padding:10px;min-height:62px;align-items:center}
+.cp{display:flex;align-items:center;background:var(--surf);border:1px solid var(--line);border-left:5px solid var(--gym);border-radius:10px;padding:10px 10px;font-size:15px;font-weight:600;line-height:1.2;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+.cp.run{border-left-color:var(--run)}.cp.vo2{border-left-color:var(--vo2)}.cp.easy{border-left-color:var(--easy)}
+.cp.opt{font-weight:500;color:var(--ink2)}
+.cp.done{color:var(--mute)}
+.cp.lift{opacity:.3}
+.ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.plh,.plr{display:grid;grid-template-columns:42px 1fr 1fr;gap:6px}
+.plh{margin:14px 0 2px}.plh b{font-size:13px;font-weight:600;color:var(--mute);text-align:center}
+.plr{margin-top:6px}
+.pd{display:flex;flex-direction:column;justify-content:center;font-size:15px;font-weight:600;color:var(--ink2)}
+.pd small{font-size:13px;font-weight:400;color:var(--mute)}
+.plr.today .pd{color:var(--gym)}
+.cell{min-height:50px;border:1.5px dashed var(--line);border-radius:12px;padding:4px;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.cell .cp{padding:9px 8px}
+.cell.over,.tray.over{border:1.5px solid var(--gym);background:rgba(47,111,222,.1)}
 
 /* liste */
 .list{background:var(--surf);border-radius:16px;overflow:hidden;margin:10px 0}
@@ -331,16 +349,16 @@ function tSets(k,light){return T[k].rows.reduce((a,r)=>a+(r.check?0:nset(r,light
 /* ================= HAFTA TİPLERİ ================= */
 const COMBOS={
  '3G2R':{lab:'3 gym + 2 koşu',note:'Ana hafta. Koşuları Runna yönetir. Half VO2, Upper B\'nin sonunda.',
-  slots:[['U3'],['L3'],['U2'],['RUN','Kolay koşu'],['RUN','Uzun ya da interval koşu']],
+  slots:[['U3'],['L3'],['U2'],['RUN','Kolay koşu'],['RUN','Uzun ya da interval koşu','Uzun / interval']],lay:{s3:'0a',s0:'0b',s1:'1b',s2:'3b',s4:'4a',oM:'5a'},
   days:['Sabah kolay koşu, akşam Upper A','Lower','Dinlenme','Upper B + half VO2','Uzun ya da interval koşu','Opsiyonel: germe ve hafif bike','Dinlenme']},
  '4G1R':{lab:'4 gym + 1 koşu',note:'Gym ağırlıklı hafta. Üst üste gelirse 10 km hedefi gecikir.',
-  slots:[['U3'],['L4'],['U2'],['L2'],['RUN','Koşu']],
+  slots:[['U3'],['L4'],['U2'],['L2'],['RUN','Koşu']],lay:{s0:'0b',s1:'1b',s2:'3b',s3:'4b',s4:'5a'},
   days:['Upper A','Lower A','Dinlenme','Upper B + half VO2','Lower B','Kolay ya da uzun koşu','Dinlenme']},
  '4G1V':{lab:'4 gym + VO2',note:'Koşamadığın hafta. İkinci VO2 istersen Upper B\'nin sonundaki half VO2. Üst üste 2 haftayı geçmesin.',
-  slots:[['U3'],['L4'],['U2'],['L2'],['VO2','VO2 (bike 4 x 4)']],
+  slots:[['U3'],['L4'],['U2'],['L2'],['VO2','VO2 (bike 4 x 4)','VO2']],lay:{s0:'0b',s1:'1b',s2:'3b',s3:'4b',s4:'6a'},
   days:['Upper A','Lower A','Dinlenme','Upper B','Lower B','Dinlenme','VO2 (bike 4 x 4)']},
  '2G2R':{lab:'2 gym + 2 koşu',note:'Az gidebildiğin hafta: iki full body.',
-  slots:[['FA'],['FB'],['RUN','Kolay koşu'],['RUN','Uzun ya da interval koşu']],
+  slots:[['FA'],['FB'],['RUN','Kolay koşu'],['RUN','Uzun ya da interval koşu','Uzun / interval']],lay:{s0:'0b',s2:'1a',s1:'3b',s3:'5a'},
   days:['Full A','Kolay koşu','Dinlenme','Full B','Dinlenme','Uzun ya da interval koşu','Dinlenme']},
  'TR':{lab:'Seyahat',note:'En az 2 seans. Otelde salon varsa aynı seanslar yarım setle, yoksa oda seansları.',min:2,
   slots:[['U3'],['L3'],['U2'],['RUN','Koşu']]}
@@ -350,7 +368,7 @@ const COK=k=>COMBOS[k]?k:(ALIAS[k]||null);
 
 /* ================= VERİ ================= */
 const LKEY='hibrit_v1';
-function loadDB(){try{const s=localStorage.getItem(LKEY);if(s){const d=JSON.parse(s);d.sessions=d.sessions||[];d.tests=d.tests||{};d.combos=d.combos||{};d.pick=d.pick||{};d.active=d.active||null;if(d.active&&!d.active.pick)d.active=null;return d;}}catch(e){}return {sessions:[],tests:{},combos:{},pick:{},active:null};}
+function loadDB(){try{const s=localStorage.getItem(LKEY);if(s){const d=JSON.parse(s);d.sessions=d.sessions||[];d.tests=d.tests||{};d.combos=d.combos||{};d.pick=d.pick||{};d.plan=d.plan||{};d.active=d.active||null;if(d.active&&!d.active.pick)d.active=null;return d;}}catch(e){}return {sessions:[],tests:{},combos:{},pick:{},plan:{},active:null};}
 let DB=loadDB(), week=todayWeek(), tab='hafta', view=null, armed=null, msg='';
 function save(){try{localStorage.setItem(LKEY,JSON.stringify(DB));}catch(e){}}
 function sorted(){return DB.sessions.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.ts-b.ts);}
@@ -359,14 +377,14 @@ function comboFor(w){const k=COK(DB.combos[w]);if(k)return k;if(wk(w).travel&&!w
 function setCombo(k){DB.combos[week]=k;if(k!=='TR')ls('combo',k);pend().meta=true;save();syncLater();render(true);}
 function slotsStatus(w){
   const c=COMBOS[comboFor(w)],done=weekSessions(w),used=new Set();
-  const list=c.slots.map(s=>{const t=s[0];const i=done.findIndex((d,j)=>!used.has(j)&&d.type===t);if(i>=0)used.add(i);return {t,label:s[1]||tName(t),done:i>=0?done[i]:null};});
+  const list=c.slots.map(s=>{const t=s[0];const i=done.findIndex((d,j)=>!used.has(j)&&d.type===t);if(i>=0)used.add(i);return {t,label:s[1]||tName(t),short:s[2]||s[1]||tName(t),done:i>=0?done[i]:null};});
   done.forEach((d,j)=>{if(used.has(j))return;
     let k=-1,lab='';
     if(d.type==='VO2'){k=list.findIndex(x=>!x.done&&x.t==='RUN');lab='VO2, koşu yerine';}
     else if(d.type==='RUN'){k=list.findIndex(x=>!x.done&&x.t==='VO2');lab='Koşu, VO2 yerine';}
     else if(d.type.startsWith('Y:')&&d.type!=='Y:YV'){k=list.findIndex(x=>!x.done&&T[x.t]);lab=tName(d.type);}
     else if(d.type==='L3'||d.type==='L4'||d.type==='L2'){k=list.findIndex(x=>!x.done&&['L3','L4','L2'].includes(x.t));lab=tName(d.type);}
-    if(k>=0){used.add(j);list[k]=Object.assign({},list[k],{label:lab,done:d,t:d.type});}});
+    if(k>=0){used.add(j);list[k]=Object.assign({},list[k],{label:lab,short:lab,done:d,t:d.type});}});
   return {list,extra:done.filter((d,j)=>!used.has(j)),c};
 }
 function lastOf(name,before){const l=sorted();for(let i=l.length-1;i>=0;i--){if(before&&l[i].ts===before)continue;const e=l[i].ex&&l[i].ex[name];if(e&&e.s&&e.s.length)return Object.assign({date:l[i].date},e);}return null;}
@@ -458,7 +476,7 @@ function subOf(t,light){if(T[t])return T[t].sub+', yaklaşık '+tMin(t,light)+' 
 
 function viewHafta(){
   const x=wk(week),ck=comboFor(week),{list,extra,c}=slotsStatus(week);
-  const n=list.filter(s=>s.done).length;
+  const n=list.filter(s=>s.done).length,pos=planOf(week).pos,its=weekItems(week,list),tray=its.filter(i=>!pos[i.id]);
   return `
   ${DB.active?`<div class="note"><b>Devam eden seans: ${tName(DB.active.type)}</b><button class="btn pri" style="margin-bottom:0" onclick="openS('log')">Seansa dön</button></div>`:''}
   ${x.trip?`<div class="note warn"><b>${x.trip}</b><p>${x.home||'Otelde salon varsa aynı seanslar yarım setle, yoksa oda seansları.'}</p></div>`:''}
@@ -467,17 +485,55 @@ function viewHafta(){
   <div class="chips">${Object.keys(COMBOS).map(k=>`<button class="${k===ck?'on':''}" onclick="setCombo('${k}')">${COMBOS[k].lab}</button>`).join('')}</div>
   <p class="sm">${c.note}</p>
   <span class="count">${n} / ${list.length}${c.min?', en az '+c.min:''}</span>
-  <h2>Seanslar</h2>
-  <div class="list">${list.map(s=>item(s.t,s.label,s.done?fmtDay(s.done.date):subOf(s.t,x.light),'',s.done)).join('')}</div>
+  <h2>Yerleştir</h2>
+  <div class="tray" data-tray="1">${tray.map(chip).join('')||'<span class="sm">Hepsi yerleşti.</span>'}</div>
+  <p class="sm">Kutuyu basılı tutup güne sürükle. Geri almak için buraya bırak. Dokununca seans açılır.</p>
+  <div class="plh"><span></span><b>Sabah</b><b>Akşam</b></div>
+  ${[0,1,2,3,4,5,6].map(d=>{const dt=new Date(wkStart(week));dt.setDate(dt.getDate()+d);
+    return `<div class="plr ${iso(dt)===iso()?'today':''}"><span class="pd">${GUN[(d+1)%7]}<small>${dt.getDate()}</small></span>${['a','b'].map(h=>`<div class="cell" data-cell="${d+h}">${its.filter(i=>pos[i.id]===d+h).map(chip).join('')}</div>`).join('')}</div>`;}).join('')}
+  <div class="two">${c.lay?`<button class="btn" onclick="layFill()">Örnek diziliş</button>`:''}<button class="btn" onclick="layClear()">Temizle</button></div>
+  <p class="sm">Haftada en fazla 2 sert kardiyo, aralarında en az 1 gün. Lower'ın ertesi günü sert koşu yok. Aynı gün çift seans: kolay koşu ve upper.</p>
   ${extra.length?`<h2>Ek yapılanlar</h2><div class="list">${extra.map(s=>item(s.type,tName(s.type),fmtDay(s.date),'',true)).join('')}</div>`:''}
-  <h2>Opsiyonel</h2>
-  <div class="list">
-   ${ck==='TR'?['BUA','BLA','BUB','BLB','C1','C2','YV'].map(k=>item('Y:'+k,'Oda: '+Y[k].name,Y[k].sub,'')).join('')
-     :item('MOB','Germe ve hafif bike','Cumartesi için, 30 dk','')+(list.some(s=>s.t==='VO2')?'':item('VO2','VO2 (bike 4 x 4)','Koşu yapamadığın gün, koşunun yerine',''))}
-  </div>
-  ${c.days?`<h2>Örnek hafta</h2><div class="list">${c.days.map((d,i)=>`<div class="hr"><span>${GUN[(i+1)%7]}</span><b>${d}</b></div>`).join('')}</div>
-  <p class="sm">Günleri sen seçersin. Haftada en fazla 2 sert kardiyo, aralarında en az 1 gün. Lower'ın ertesi günü sert koşu yok.</p>`:''}`;
+  ${ck==='TR'?`<h2>Oda seansları</h2><div class="list">${['BUA','BLA','BUB','BLB','C1','C2','YV'].map(k=>item('Y:'+k,'Oda: '+Y[k].name,Y[k].sub,'')).join('')}</div>`:''}`;
 }
+
+/* ---- haftayı yerleştirme: sürükle bırak ---- */
+function planOf(w){const ck=comboFor(w),p=DB.plan[w];return p&&p.combo===ck?p:{combo:ck,pos:{}};}
+function weekItems(w,list){
+  const its=list.map((s,i)=>({id:'s'+i,t:s.t,label:s.short,done:!!s.done}));
+  if(comboFor(w)!=='TR'){
+    its.push({id:'oM',t:'MOB',label:'Germe + bike',opt:1,done:!!weekSessions(w).some(s=>s.type==='MOB')});
+    if(!list.some(s=>s.t==='VO2'))its.push({id:'oV',t:'VO2',label:'VO2',opt:1});
+  }
+  return its;
+}
+function chip(i){return `<div class="cp ${tKind(i.t)} ${i.opt?'opt':''} ${i.done?'done':''}" role="button" data-t="${i.t}" onpointerdown="pd(event,'${i.id}')">${i.label}${i.done?' ✓':''}</div>`;}
+function setPos(id,cell){const p=planOf(week);if(cell)p.pos[id]=cell;else delete p.pos[id];DB.plan[week]=p;save();}
+function layFill(){const c=COMBOS[comboFor(week)];DB.plan[week]={combo:comboFor(week),pos:Object.assign({},c.lay)};save();render(true);}
+function layClear(){delete DB.plan[week];save();render(true);}
+let drag=null;
+function pd(e,id){if(e.button)return;drag={id,el:e.currentTarget,x:e.clientX,y:e.clientY,on:false};}
+function dropAt(x,y){const t=document.elementFromPoint(x,y);return t&&t.closest('[data-cell],[data-tray]');}
+document.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+    drag.on=true;const r=drag.el.getBoundingClientRect();drag.w=r.width;drag.h=r.height;
+    drag.g=drag.el.cloneNode(true);drag.g.classList.add('ghost');drag.g.style.width=r.width+'px';document.body.appendChild(drag.g);drag.el.classList.add('lift');}
+  drag.g.style.transform=`translate(${e.clientX-drag.w/2}px,${e.clientY-drag.h-14}px)`;
+  document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));
+  const t=dropAt(e.clientX,e.clientY);if(t)t.classList.add('over');
+  if(e.clientY>innerHeight-110)scrollBy(0,12);else if(e.clientY<130)scrollBy(0,-12);
+},{passive:true});
+function dragEnd(e,cancel){
+  if(!drag)return;const d=drag;drag=null;
+  if(!d.on){if(!cancel)openS(d.el.dataset.t);return;}
+  d.g.remove();
+  const t=cancel?null:dropAt(e.clientX,e.clientY);
+  if(t)setPos(d.id,t.dataset.cell||null);
+  render(true);
+}
+document.addEventListener('pointerup',e=>dragEnd(e,false));
+document.addEventListener('pointercancel',e=>dragEnd(e,true));
 
 function groups(rows,fn){let h='',g=null;
   rows.forEach((r,i)=>{if(r.g!==g){if(g!==null)h+='</div>';g=r.g;const n=rows.filter(x=>x.g===g&&!x.check).reduce((a,x)=>a+fn.sets(x),0);h+=`<div class="grp"><b>${g}</b><span>${n?n+' set':''}</span></div><div class="list">`;}h+=fn.row(r,i);});
