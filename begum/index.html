@@ -366,49 +366,51 @@ function viewLog(){
 }
 
 /* ================= YEMEK ================= */
-/* Evde şef yok: her öğün 5-10 dakikada, haşlanmış hazır baklagil ve dondurulmuş sebzeyle. */
+/* Evde şef yok: her öğün 5-10 dakikada. Tofu yok. Yoğurt, skyr ve kefir her gün var. Ölçüler gram ve mutfak ölçüsü. */
 const DAYS=[
- ['Gün 1',[['Kahvaltı','5 dk','2 sahanda ya da haşlanmış yumurta, 2 dilim tam buğday ekmek, domates, salatalık, zeytin',20],
-   ['Öğle','5 dk','Nohutlu salata: 1 su bardağı hazır haşlanmış nohut (kavanoz, süz ve yıka), yıkanmış hazır yeşillik, domates, zeytinyağı ve limon, üstüne bir avuç kabak çekirdeği',24],
-   ['Ara öğün','1 dk','Koolseeds 1 ölçek, shaker\'da su ya da bitkisel sütle, yanında 1 muz',21],
-   ['Akşam','10 dk','Tavada tofu: 150 g tofuyu küp doğra, soya sosuyla 5 dk çevir. Dondurulmuş sebze karışımı ve hazır pişmiş pirinç',22]]],
- ['Gün 2',[['Kahvaltı','3 dk','Yulaf kasesi: 5 yemek kaşığı yulaf, Koolseeds 1 ölçek, sıcak su ya da bitkisel süt, 1 yemek kaşığı fıstık ezmesi, muz',32],
-   ['Öğle','5 dk','Humuslu wrap: tam buğday lavaş, 4 yemek kaşığı hazır humus, 2 haşlanmış yumurta, yeşillik',22],
-   ['Ara öğün','0 dk','Bir avuç kabak çekirdeği ve 1 meyve',9],
-   ['Akşam','10 dk','Soya kıymalı makarna: tam buğday makarna, hazır domates sosu, 40 g soya kıyması (sıcak suda 5 dk beklet, sosa kat)',26]]],
- ['Gün 3',[['Kahvaltı','5 dk','2 yumurtalı omlet, 2 dilim tam buğday ekmek, yarım avokado',21],
-   ['Öğle','5 dk','Mercimek kasesi: 1 su bardağı hazır haşlanmış yeşil mercimek (kavanoz), hazır bulgur, yeşillik, zeytinyağı ve limon',22],
-   ['Ara öğün','1 dk','Koolseeds 1 ölçek, bir avuç çilek ya da 1 elma',21],
-   ['Akşam','10 dk','Edamame\'li noodle: 1 su bardağı dondurulmuş edamame (5 dk haşla), noodle, dondurulmuş sebze, soya sosu',22]]]
+ ['Gün 1',[['Kahvaltı','5 dk','2 yumurta (sahanda ya da haşlanmış), 2 dilim tam buğday ekmek, 1 domates, 1 salatalık, 6 zeytin',20],
+   ['Öğle','5 dk','Nohutlu salata: 200 g haşlanmış nohut (kavanoz, süz ve yıka), 100 g hazır yıkanmış yeşillik, 1 domates, 1 yemek kaşığı zeytinyağı, limon, 20 g kabak çekirdeği',24],
+   ['Ara öğün','1 dk','Koolseeds 1 ölçek, 250 ml kefirle shaker\'da',29],
+   ['Akşam','10 dk','Mercimek makarnası: 80 g (kuru) kırmızı mercimek makarnası, 150 g hazır domates sosu, 150 g dondurulmuş sebze',21]]],
+ ['Gün 2',[['Kahvaltı','3 dk','Skyr kasesi: 200 g skyr, 40 g yulaf, 1 muz, 1 yemek kaşığı fıstık ezmesi',31],
+   ['Öğle','5 dk','Humuslu wrap: 1 tam buğday lavaş, 60 g hazır humus, 2 haşlanmış yumurta, 50 g yeşillik',22],
+   ['Ara öğün','1 dk','Koolseeds 1 ölçek suyla, 1 meyve',21],
+   ['Akşam','5 dk','Mercimek kasesi: 200 g haşlanmış yeşil mercimek (kavanoz), 150 g hazır bulgur, 100 g yeşillik, 1 yemek kaşığı zeytinyağı, limon',22]]],
+ ['Gün 3',[['Kahvaltı','5 dk','2 yumurtalı omlet, 2 dilim tam buğday ekmek, yarım avokado',20],
+   ['Öğle','5 dk','Fasulyeli kase: 200 g haşlanmış barbunya ya da kuru fasulye (kavanoz), 150 g hazır pirinç, 150 g dondurulmuş sebze, 1 yemek kaşığı zeytinyağı',21],
+   ['Ara öğün','1 dk','Koolseeds 1 ölçek suyla, 1 elma',21],
+   ['Akşam','5 dk','Hazır mercimek çorbası (300 ml), 2 dilim tam buğday ekmek, 150 g süzme yoğurt',30]]]
 ];
-const QUICK=[['Koolseeds\'li yulaf kasesi',32],['Nohutlu salata ve bir avuç kabak çekirdeği',24],['Humuslu, 2 yumurtalı wrap',22],
- ['Tavada tofu ve hazır pirinç',22],['Hazır mercimek çorbası ve 2 haşlanmış yumurta',21],['Fıstık ezmeli muzlu tost ve 1 bardak soya sütü',18]];
+const QUICK=[['Skyr kasesi: 200 g skyr, 40 g yulaf, muz, fıstık ezmesi',31],['Hazır mercimek çorbası, 2 dilim ekmek, 150 g süzme yoğurt',30],
+ ['Koolseeds 1 ölçek, 250 ml kefirle',29],['Nohutlu salata: 200 g nohut, yeşillik, 20 g kabak çekirdeği',24],
+ ['Humuslu wrap, 2 yumurtalı',22],['Mercimek makarnası (kuru 80 g), hazır sos',21]];
 function viewYemek(){
   return `<div class="note"><b>Günlük hedef: 85-95 g protein</b><p>54 kilo için kilo başına 1,6 gram. Kalori sayma yok. Hedef kilo vermek değil, kas ve sıkılaşma: öğün atlama, aç antrenmana girme.</p></div>
-  <h2>Her öğün dört parça</h2>
+  <h2>Bir öğünde ne kadar</h2>
   <div class="list">
-   <div class="hr"><span>Protein</span><b>1 avuç içi kadar. Öğün başına 20-25 g hedefle.</b></div>
-   <div class="hr"><span>Karbonhidrat</span><b>1 avuç dolusu pişmiş tahıl ya da 2 dilim ekmek.</b></div>
-   <div class="hr"><span>Sebze</span><b>2 yumruk. Tabağın yarısı.</b></div>
-   <div class="hr"><span>Yağ</span><b>1 başparmak: zeytinyağı, tahin, kuruyemiş.</b></div>
+   <div class="hr"><span>Protein</span><b>20-25 g protein. Hangi yiyecek kaç gram, Muadiller sayfasında.</b></div>
+   <div class="hr"><span>Karbonhidrat</span><b>150 g pişmiş bulgur, pirinç ya da makarna (6 yemek kaşığı), ya da 2 dilim ekmek.</b></div>
+   <div class="hr"><span>Sebze</span><b>En az 150 g: yarım paket dondurulmuş sebze ya da 1 büyük kase salata.</b></div>
+   <div class="hr"><span>Yağ</span><b>1 yemek kaşığı zeytinyağı ya da 20 g kuruyemiş.</b></div>
   </div>
-  <p class="sm">Baklagiller hem protein hem karbonhidrat sayılır. Baklagilli öğünde tahılı yarım avuca indir.</p>
+  <p class="sm">Baklagiller hem protein hem karbonhidrat sayılır. Baklagilli öğünde tahılı 75 g'a indir.</p>
   <h2>Günün iskeleti</h2>
   <div class="list">
-   <div class="hr"><span>Kahvaltı</span><b>2 yumurta ve tam buğday ekmek</b><em>20 g</em></div>
-   <div class="hr"><span>Öğle</span><b>Baklagil: mercimek, nohut ya da fasulye</b><em>22 g</em></div>
+   <div class="hr"><span>Kahvaltı</span><b>2 yumurta ve 2 dilim tam buğday ekmek</b><em>20 g</em></div>
+   <div class="hr"><span>Öğle</span><b>200 g haşlanmış mercimek, nohut ya da fasulye</b><em>18 g</em></div>
    <div class="hr"><span>Ara öğün</span><b>Koolseeds 1 ölçek</b><em>21 g</em></div>
-   <div class="hr"><span>Akşam</span><b>Tofu, tempeh, soya kıyması ya da baklagil</b><em>22 g</em></div>
-   <div class="hr"><span>Toplam</span><b>Hedefin içinde</b><em>85 g</em></div>
+   <div class="hr"><span>Akşam</span><b>Mercimek makarnası, çorba ya da baklagil</b><em>18 g</em></div>
+   <div class="hr"><span>Gün içinde</span><b>200 g skyr ya da süzme yoğurt, ya da 2 bardak kefir</b><em>18 g</em></div>
+   <div class="hr"><span>Toplam</span><b>Hedefin içinde</b><em>95 g</em></div>
   </div>
   <p class="sm">Bu iskeleti tut, içini Muadiller sayfasından değiştir. Aynı şeyi yemek zorunda değilsin, protein parçası yerinde olsun yeter.</p>
   <h2>Evde şef yok</h2>
   <div class="list pad"><ul>
-   <li><b>Baklagili haşlama</b>. Kavanoz ya da konserve haşlanmış nohut, mercimek, fasulye al. Süz, yıka, kullan.</li>
+   <li><b>Baklagili haşlama</b>. Kavanoz ya da konserve haşlanmış nohut, mercimek, fasulye al. Süz, yıka, kullan. Bir kavanoz 2 öğün eder.</li>
    <li><b>Tahılı hazır al</b> ya da pazar günü bir tencere bulgur ya da pirinç pişir, 3-4 gün dolapta durur.</li>
    <li><b>Haftada bir 6 yumurta haşla</b>, dolapta 5 gün dayanır.</li>
-   <li><b>Dondurucuda</b>: edamame, sebze karışımı, ıspanak.</li>
-   <li><b>Dolapta hep olsun</b>: tofu, humus, tam buğday lavaş, Koolseeds, fıstık ezmesi, kabak çekirdeği, hazır yıkanmış yeşillik.</li>
+   <li><b>Dondurucuda</b>: sebze karışımı, ıspanak, edamame.</li>
+   <li><b>Dolapta hep olsun</b>: skyr ya da süzme yoğurt, kefir, humus, tam buğday lavaş, Koolseeds, fıstık ezmesi, kabak çekirdeği, hazır yıkanmış yeşillik, mercimek makarnası.</li>
    <li><b>Dışarıda</b>: mercimek çorbası ve salata, humus tabağı ya da falafel dürüm, menemen, etsiz kuru fasulye ve pilav.</li></ul></div>
   <h2>Hızlı öğünler, 5-10 dk</h2>
   <div class="list">${QUICK.map(q=>`<div class="hr"><b>${q[0]}</b><em>${q[1]} g</em></div>`).join('')}</div>
@@ -419,46 +421,45 @@ function viewYemek(){
   <h2>Antrenman günü</h2>
   <div class="list pad"><ul>
    <li><b>1-2 saat önce</b> karbonhidratlı bir öğün: yulaf, ekmek, muz. Aç girme.</li>
-   <li><b>Sonraki 2 saat içinde</b> proteinli öğün. Koolseeds'i antrenman sonrasına koymak pratik.</li>
+   <li><b>Sonraki 2 saat içinde</b> proteinli öğün. Koolseeds'i ya da skyr'ı antrenman sonrasına koymak pratik.</li>
    <li>Gün boyu su: antrenman günü en az 2 litre.</li></ul></div>
   <h2>Vejetaryen beslenmede dikkat</h2>
   <div class="list pad"><ul>
-   <li><b>B12</b>: en güvenilir kaynak yumurta ve süt ürünleri. Süt ürünü az yediğin için takviyeyi doktoruna sor.</li>
+   <li><b>B12</b>: yumurta, yoğurt ve kefir düzenli olunca çoğu zaman yeter. Yine de tahlilde baktır.</li>
    <li><b>Demir</b>: mercimek, nohut, ıspanak, pekmez. Yanına limon ya da biber gibi C vitamini ekle, emilim artar. Çay ve kahveyi yemekten 1 saat uzak tut.</li>
-   <li><b>Kalsiyum</b>: tahin, badem, yeşil yapraklılar, kalsiyum eklenmiş bitkisel süt.</li>
-   <li><b>Omega-3</b>: ceviz, keten tohumu, chia. Günde 1 yemek kaşığı.</li>
+   <li><b>Kalsiyum</b>: yoğurt, skyr ve kefir karşılar.</li>
+   <li><b>Omega-3</b>: günde 20 g ceviz ya da 1 yemek kaşığı keten tohumu ya da chia.</li>
    <li>Yılda bir kan tahlilinde B12, demir (ferritin) ve D vitaminine baktır.</li></ul></div>
-  <p class="sm">Protein değerleri yaklaşık, markaya ve pişirmeye göre değişir. Bu bir diyet listesi değil, genel bir çerçeve.</p>`;
+  <p class="sm">Protein değerleri yaklaşık, markaya ve pişirmeye göre değişir. Paketin arkasındaki değer esas. Bu bir diyet listesi değil, genel bir çerçeve.</p>`;
 }
 
 /* ================= MUADİLLER ================= */
-const PRO=[['Koolseeds kabak çekirdeği proteini','1 ölçek',21],['Yumurta','2 adet',12],['Sert tofu','150 g',18],['Tempeh','100 g',19],
- ['Soya kıyması','kuru 40 g',20],['Pişmiş mercimek','1 su bardağı',18],['Pişmiş nohut','1 su bardağı',15],['Pişmiş kuru fasulye ya da barbunya','1 su bardağı',15],
- ['Edamame (kabuksuz)','1 su bardağı',17],['Kabak çekirdeği içi','1 avuç (30 g)',9],['Fıstık ezmesi','2 yemek kaşığı',8],['Soya sütü','1 su bardağı',7],
- ['Pişmiş kinoa','1 su bardağı',8],['Yulaf','5 yemek kaşığı (50 g)',6],['Tam buğday ekmek','2 dilim',7]];
-const DAIRY=[['Süzme yoğurt','200 g (1 kase)',18],['Lor','100 g',13],['Beyaz peynir','2 dilim (60 g)',10],['Kefir','1 su bardağı',7]];
-const CARB=['Pişmiş bulgur, 1 avuç dolusu','Pişmiş pirinç, 1 avuç dolusu','Pişmiş kinoa, 1 avuç dolusu','Tam buğday makarna, 1 avuç dolusu','Tam buğday ekmek, 2 dilim','Haşlanmış patates, 1 orta boy','Yulaf, 5 yemek kaşığı','Meyve, 1 büyük ya da 2 küçük'];
-const FAT=['Zeytinyağı, 1 yemek kaşığı','Tahin, 1 yemek kaşığı','Fıstık ezmesi, 1 yemek kaşığı','Avokado, üçte biri','Ceviz, 3-4 tam','Badem ya da fındık, 10-12 adet','Zeytin, 8-10 adet','Chia ya da keten tohumu, 1 yemek kaşığı'];
+const PRO=[['Koolseeds kabak çekirdeği proteini','1 ölçek',21],['Skyr','200 g',22],['Süzme yoğurt','200 g',17],['Kefir','250 ml (1 su bardağı)',8],['Yoğurt','200 g',7],
+ ['Yumurta','2 adet',12],['Haşlanmış mercimek','200 g',18],['Haşlanmış nohut','200 g',18],['Haşlanmış kuru fasulye ya da barbunya','200 g',17],
+ ['Mercimek ya da nohut makarnası','kuru 80 g',20],['Edamame (kabuksuz)','150 g',17],['Soya kıyması','kuru 40 g',20],
+ ['Lor','100 g',13],['Beyaz peynir','60 g (2 dilim)',10],['Kabak çekirdeği içi','30 g',9],['Fıstık ezmesi','30 g (2 yemek kaşığı)',8],
+ ['Yulaf','50 g',6],['Tam buğday ekmek','2 dilim (60 g)',7]];
+const CARB=['Pişmiş bulgur, 150 g','Pişmiş pirinç, 150 g','Pişmiş makarna, 150 g (kuru 60 g)','Tam buğday ekmek, 2 dilim (60 g)','Tam buğday lavaş, 1 adet','Haşlanmış patates, 200 g (1 orta boy)','Yulaf, 50 g','Meyve, 1 orta boy (150 g)'];
+const FAT=['Zeytinyağı, 1 yemek kaşığı (10 g)','Tahin, 1 yemek kaşığı (15 g)','Fıstık ezmesi, 1 yemek kaşığı (15 g)','Avokado, yarım (70 g)','Ceviz, 20 g (4 tam)','Badem ya da fındık, 20 g (15 adet)','Zeytin, 10 adet','Chia ya da keten tohumu, 1 yemek kaşığı (10 g)'];
 function viewMuadil(){
   const tb=a=>`<div class="list">${a.map(p=>`<div class="hr"><b>${p[0]}<small>${p[1]}</small></b><em>${p[2]} g</em></div>`).join('')}</div>`;
   const ex=[];['FA','FB'].forEach(k=>T[k].rows.forEach(r=>ex.push(r)));
   return `<p>Bir şeyi canın istemiyorsa ya da evde yoksa aynı işi gören başka bir şeyle değiştir. Mantık bu kadar.</p>
   <h2>Protein</h2>
-  <p class="sm">Sağdaki sayı o porsiyondaki protein. Bir öğünde toplam 20-25 g olacak şekilde birleştir.</p>
+  <p class="sm">Sağdaki sayı o miktardaki protein. Bir öğünde toplam 20-25 g olacak şekilde birleştir.</p>
   ${tb(PRO)}
   <h2>Hızlı değişimler</h2>
   <div class="list pad"><ul>
-   <li><b>2 yumurta yerine</b>: 100 g tofu scramble ya da 2 yemek kaşığı fıstık ezmeli ekmek ve 1 bardak soya sütü.</li>
-   <li><b>Koolseeds yerine</b>: 150 g sert tofu ya da 1 su bardağı mercimek ve bir avuç kabak çekirdeği.</li>
-   <li><b>Mercimek yerine</b>: nohut ya da kuru fasulye, yanına bir avuç kabak çekirdeği.</li>
-   <li><b>Tofu yerine</b>: tempeh (100 g) ya da soya kıyması (kuru 40 g).</li></ul></div>
-  <h2>Süt ürünleri, istersen</h2>
-  <p class="sm">Plan bunlar olmadan da tamam. Canın çektiğinde protein parçasının yerine geçebilir.</p>
-  ${tb(DAIRY)}
+   <li><b>2 yumurta yerine</b>: 150 g süzme yoğurt ya da 120 g skyr.</li>
+   <li><b>Koolseeds yerine</b>: 200 g skyr ya da 250 g süzme yoğurt.</li>
+   <li><b>Skyr yerine</b>: 250 g süzme yoğurt, ya da 2 bardak kefir ve 30 g kabak çekirdeği.</li>
+   <li><b>Mercimek yerine</b>: aynı gramda nohut ya da kuru fasulye.</li>
+   <li><b>Baklagil yerine</b>: kuru 80 g mercimek makarnası ya da 150 g edamame.</li></ul></div>
   <h2>Karbonhidrat, 1 porsiyon</h2>
   <div class="list pad">${ulist(CARB)}</div>
   <h2>Yağ, 1 porsiyon</h2>
   <div class="list pad">${ulist(FAT)}</div>
+  <p class="sm">Evde mutfak terazisi varsa ilk hafta birkaç kez tart, sonra göz kararı aynı miktarı tutturursun.</p>
   <h2>Hareket muadilleri</h2>
   <p class="sm">Makine doluysa ya da rahat etmediysen sağdakine geç. İsme dokununca video açılır.</p>
   <div class="list">${ex.map(r=>`<div class="ex"><div class="exh"><b>${r.slot}</b><span class="exn" style="margin:0">${r.g}</span></div><div class="vids">${r.opts.map(o=>`<a href="${yt(o)}" target="_blank" rel="noopener">${o}<span>video</span></a>`).join('')}</div></div>`).join('')}</div>`;
